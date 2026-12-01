@@ -78,10 +78,12 @@ a{color:inherit;text-decoration:none}
 .fv__date small{font-size:16px;font-weight:500}
 .fv__date .to{font-size:18px}
 .fv__state{margin-top:8px;font-size:18px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
-.fv__half{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:10px 32px 12px;background:#fff;color:var(--red);border-radius:999px;white-space:nowrap}
-.fv__half .hk{font-size:44px;font-weight:700;letter-spacing:.04em;line-height:1}
-.fv__half .off{font-size:60px}
-.fv__half .lb{font-size:17px;font-weight:700;color:var(--ink);line-height:1.3;text-align:left}
+.fv__half{display:flex;flex-direction:column;align-items:center;margin:26px auto 0;max-width:420px;padding:18px 16px 0;background:#fff;color:var(--red);border-radius:16px;overflow:hidden;white-space:nowrap;transition:transform .2s}
+.fv__half:hover{transform:translateY(-2px)}
+.fv__half .top{display:flex;align-items:center;justify-content:center;gap:.25em}
+.fv__half .hk{font-size:min(17cqw,76px);font-weight:700;letter-spacing:.04em;line-height:1}
+.fv__half .off{font-size:min(24cqw,104px)}
+.fv__half .lb{display:block;align-self:stretch;margin:16px -16px 0;padding:10px 0 11px;background:var(--ink);color:#fff;font-size:min(6.4cqw,26px);font-weight:700;letter-spacing:.3em;line-height:1.2;text-align:center}
 .fv__photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .fv__photos a{position:relative;display:block;overflow:hidden;color:#fff}
 .fv__photos img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
@@ -104,7 +106,7 @@ a{color:inherit;text-decoration:none}
   .fv__date{gap:8px;margin-top:20px;padding-top:18px}
   .fv__date .en{font-size:24px}.fv__date small{font-size:14px}
   .fv__state{font-size:16px}
-  .fv__half{gap:10px;padding:8px 24px 10px;margin-top:20px}.fv__half .hk{font-size:36px}.fv__half .off{font-size:50px}.fv__half .lb{font-size:15px}
+  .fv__half{margin-top:22px;padding-top:16px}
 
 
 /* 目次 */
@@ -338,9 +340,25 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
 .rrk .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;font-weight:500;line-height:1.35}
 .rrk .pr{display:block;font-size:14px;font-weight:700;color:#ffd6d9}
 .rrk .pr b{font-family:var(--en);font-weight:600;font-size:20px}
+
+/* SP 下部固定メニュー */
+.bnav{position:fixed;left:50%;bottom:0;z-index:50;width:min(100%,var(--col));display:grid;grid-template-columns:repeat(5,1fr);background:rgba(248,243,234,.97);border-top:2px solid var(--red);padding-bottom:env(safe-area-inset-bottom);transform:translate(-50%,110%);transition:transform .35s ease}
+.bnav.on{transform:translate(-50%,0)}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:14px;font-weight:500;line-height:1.3;letter-spacing:0;color:var(--ink);white-space:nowrap}
+.bnav a svg{width:22px;height:22px;color:var(--green)}
+.bnav a.hl,.bnav a.hl svg{color:var(--red)}
+.end{padding-bottom:110px}
+@media (min-width:1200px){.bnav{display:none}.end{padding-bottom:52px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-crown" viewBox="0 0 34 34"><path d="M4 11l7 6 6-10 6 10 7-6-3 16H7z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M7 30h20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 34 34"><path d="M4 5h12l14 14-11 11L5 16z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="11" cy="11" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 34 34"><path d="M3 9h28v5a3 3 0 0 0 0 6v5H3v-5a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 9v16" stroke="currentColor" stroke-width="2" stroke-dasharray="2.5 2.5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 34 34"><path d="M17 3l7 9h-4l6 8h-5l6 8H7l6-8H8l6-8h-4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 28v4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 34 34"><rect x="4" y="6" width="26" height="23" rx="2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M4 14h26M4 21.5h26" stroke="currentColor" stroke-width="2.2"/></symbol>
+</svg>
 <aside class="rail rail--l" aria-label="ページ内メニュー">
   <a class="rail__logo" href="https://www.rakuten.co.jp/patie/" target="_blank" rel="noopener"><img src="images/logo_01.svg" alt="コードシー by ソムリエアットギフト" width="140" height="26"></a>
   <p class="rail__ttl"><span class="r1"><span>Rakuten</span>スーパー</span><span class="r2">SALE</span></p>
@@ -379,8 +397,7 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
       <span class="to">―</span>
       <span><span class="en">12.11</span><small>(金)1:59</small></span>
     </div>
-    <span class="fv__state" id="ssState">12月4日(金)20:00 スタート</span>
-    <a class="fv__half" href="#half"><span class="hk">半額</span><span class="off"><b>50</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span><span class="lb">アイテム<br>続々</span></a>
+    <a class="fv__half" href="#half"><span class="top"><span class="hk">半額</span><span class="off"><b>50</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></span><span class="lb">アイテム多数</span></a>
     <span class="eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span>
   </div>
   <div class="fv__photos">
@@ -557,6 +574,15 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
 </footer>
 
 </div>
+
+<!-- SP 下部固定メニュー -->
+<nav class="bnav" aria-label="ページ内メニュー">
+  <a href="#ranking"><svg><use href="#i-crown"/></svg>ランキング</a>
+  <a href="#half" class="hl"><svg><use href="#i-tag"/></svg>半額</a>
+  <a href="#coupon"><svg><use href="#i-ticket"/></svg>クーポン</a>
+  <a href="#xmas"><svg><use href="#i-tree"/></svg>クリスマス</a>
+  <a href="#osechi"><svg><use href="#i-box"/></svg>おせち</a>
+</nav>
 <script>
 (function(){
   var IMG = "https://image.rakuten.co.jp/patie/cabinet/";
@@ -696,6 +722,13 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
     });},{threshold:.35});
     bo.observe(bt);
   })();
+
+  /* 下部固定メニュー：少しスクロールしたら出す */
+  var bnav=document.querySelector(".bnav");
+  if(bnav){
+    var bn=function(){bnav.classList.toggle("on",window.scrollY>window.innerHeight*0.6);};
+    window.addEventListener("scroll",bn,{passive:true});bn();
+  }
 
   /* 開催状況 */
   var st=document.getElementById("ssState"), now=new Date();
