@@ -81,7 +81,14 @@ a{color:inherit;text-decoration:none}
 .fv__half .off{font-size:60px}
 .fv__half .lb{font-size:17px;font-weight:700;color:var(--ink);line-height:1.3;text-align:left}
 .fv__photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.fv__photos img{width:100%;height:100%;object-fit:cover}
+.fv__photos a{position:relative;display:block;overflow:hidden;color:#fff}
+.fv__photos img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.fv__photos a:hover img{transform:scale(1.05)}
+.fv__photos a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,14,12,.7),rgba(18,14,12,0) 42%)}
+.fv__photos .cap{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;text-align:left;line-height:1.35}
+.fv__photos .cap.is-bd{right:56px}
+.fv__photos .cap small{display:block;font-size:14px;font-weight:500;letter-spacing:.08em;color:var(--gold)}
+.fv__photos .cap b{display:block;font-size:16px;font-weight:700;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   .fv{grid-template-columns:1fr;min-height:0}
   .fv__photos{order:-1;aspect-ratio:1/1}
@@ -281,6 +288,7 @@ body{background:var(--bg)}
 .rail__half .row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
 .rail__half .row>b{font-size:40px;font-weight:700;line-height:1;letter-spacing:.04em}
 .rail__half .off{font-size:54px}
+a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gold)}
 .rail__cap{margin:22px 0 10px;font-size:15px;font-weight:700;letter-spacing:.1em}
 .rtk{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--c);color:#fff;text-align:left;transition:transform .2s}
 .rtk:hover{transform:translateY(-2px)}
@@ -290,8 +298,41 @@ body{background:var(--bg)}
 .rail__thumbs{display:grid;grid-template-columns:1fr 1fr;margin-top:22px}
 .rail__thumbs img{width:100%;aspect-ratio:1/1;object-fit:cover}
 @media (min-width:1200px){.rail{display:flex}}
-@media (min-width:1200px) and (max-height:820px){.rail__ttl .r2{font-size:76px}.rail__nav a{padding:9px 6px}.rail__thumbs{display:none}}
+@media (min-width:1200px) and (max-height:820px){.rail__ttl .r2{font-size:76px}.rail__nav a{padding:9px 6px}.rail__rank,a.rail__cap[href="#rank"]{display:none}}
 @media (max-width:600px){.col{box-shadow:none}}
+
+/* お歳暮ランキング(パタパタ掲示板) */
+.bt{margin:0 20px 34px;padding:16px 12px 14px;border-radius:10px;background:#161311;border:3px solid var(--gold);box-shadow:inset 0 0 0 3px #000,0 10px 30px rgba(0,0,0,.35);text-align:center}
+.bt__head{display:inline-block;margin:0;padding:6px 24px;border-radius:999px;background:var(--gold);color:#2a1d00;font-weight:700;font-size:20px;letter-spacing:.1em}
+.bt__rows{display:grid;gap:8px;margin-top:14px}
+.bt__row{display:grid;grid-template-columns:84px 76px minmax(0,1fr);align-items:center;gap:10px;padding:8px;border-radius:6px;background:linear-gradient(180deg,#2a2522 0 50%,#211d1a 50% 100%);text-align:left;transition:background .2s}
+.bt__row:hover{background:linear-gradient(180deg,#3a322c 0 50%,#2c2622 50% 100%)}
+.bt__no{display:flex;align-items:center;justify-content:center;gap:2px;height:76px;border-radius:4px;background:linear-gradient(180deg,#0b0a0a 0 49.5%,#000 49.5% 50.5%,#0b0a0a 50.5% 100%);color:#f0d896}
+.bt__no b{font-family:var(--en);font-weight:600;font-size:52px;line-height:1}
+.bt__no small{font-size:16px;font-weight:700;margin-top:18px}
+.bt__row:first-child .bt__no{background:linear-gradient(180deg,#c8101f 0 49.5%,#7a0a13 49.5% 50.5%,#c8101f 50.5% 100%);color:#fff}
+.bt__img{display:block;background:#fff;border-radius:4px;overflow:hidden}
+.bt__img img{width:76px;height:76px;object-fit:cover}
+.bt__name{display:block;font-weight:500;font-size:15px;line-height:1.45;color:#fff;letter-spacing:.02em}
+.bt__price{display:block;margin-top:4px;color:#ff5a6a;font-weight:700;font-size:16px;line-height:1;white-space:nowrap}
+.bt__price b{font-family:var(--en);font-weight:600;font-size:26px}
+.bt__foot{margin:12px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.7)}
+.bt.is-ready .bt__no>*,.bt.is-ready .bt__img,.bt.is-ready .bt__txt{opacity:0}
+.bt__no>*,.bt__img,.bt__txt{transform-origin:50% 0}
+.bt.is-on .bt__no>*,.bt.is-on .bt__img,.bt.is-on .bt__txt{animation:btflip .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * .45s)}
+@keyframes btflip{0%{opacity:0;transform:rotateX(-90deg)}60%{opacity:1}100%{opacity:1;transform:rotateX(0)}}
+@container col (max-width:420px){.bt{margin:0 12px 30px;padding:14px 8px 12px}.bt__row{grid-template-columns:62px 64px minmax(0,1fr);gap:8px;padding:6px}.bt__no{height:64px}.bt__no b{font-size:42px}.bt__img img{width:64px;height:64px}.bt__price b{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.bt.is-ready .bt__no>*,.bt.is-ready .bt__img,.bt.is-ready .bt__txt{opacity:1}.bt.is-on .bt__no>*,.bt.is-on .bt__img,.bt.is-on .bt__txt{animation:none}}
+
+/* 右レール：お歳暮ランキング上位3 */
+.rail__rank{display:grid;gap:6px;margin-top:4px}
+.rrk{display:grid;grid-template-columns:30px 56px minmax(0,1fr);align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.28);text-align:left;transition:background .2s}
+.rrk:hover{background:rgba(0,0,0,.45)}
+.rrk .no{font-family:var(--en);font-weight:600;font-size:28px;line-height:1;color:var(--gold);text-align:center}
+.rrk img{width:56px;height:56px;object-fit:cover;border-radius:6px;background:#fff}
+.rrk .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;font-weight:500;line-height:1.35}
+.rrk .pr{display:block;font-size:14px;font-weight:700;color:#ffd6d9}
+.rrk .pr b{font-family:var(--en);font-weight:600;font-size:20px}
 </style>
 </head>
 <body>
@@ -314,9 +355,11 @@ body{background:var(--bg)}
   <a class="rtk is-red" href="https://coupon.rakuten.co.jp/getCoupon?getkey=SUo0Ty1XSlNOLU1XQk0tRU45Ug--&rt=" target="_blank" rel="noopener"><span class="cn">35,000円以上<br>SALE限定</span><span class="off"><b>1,000</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></a>
   <a class="rtk is-green" href="https://coupon.rakuten.co.jp/getCoupon?getkey=MU82SC01NkZILVoySTgtVFA4Qw--&rt=" target="_blank" rel="noopener"><span class="cn">50,000円以上</span><span class="off"><b>2,000</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></a>
   <a class="rtk is-ink" href="https://coupon.rakuten.co.jp/getCoupon?getkey=RVpSWi1VSkE5LVVEUlItWFFXMQ--&rt=" target="_blank" rel="noopener"><span class="cn">対象の<br>カタログギフト</span><span class="off"><b>88</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></a>
-  <div class="rail__thumbs" aria-hidden="true">
-    <img src="https://image.rakuten.co.jp/patie/cabinet/c/sweets/2026/food-047_2.jpg" alt="">
-    <img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets5/food-946_s1.jpg" alt="">
+  <a class="rail__cap" href="#rank">お歳暮ランキング</a>
+  <div class="rail__rank">
+    <a class="rrk" href="https://item.rakuten.co.jp/patie/food-01319/" target="_blank" rel="noopener"><span class="no">1</span><img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets6/food-01319_s1.jpg" alt=""><span><span class="nm">シュガーバターサンドの木 チーズケーキ風</span><span class="pr"><b>756</b>円〜</span></span></a>
+    <a class="rrk" href="https://item.rakuten.co.jp/patie/food-01235/" target="_blank" rel="noopener"><span class="no">2</span><img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets6/food-01235_s1.jpg" alt=""><span><span class="nm">シュガーバターサンドの木</span><span class="pr"><b>450</b>円〜</span></span></a>
+    <a class="rrk" href="https://item.rakuten.co.jp/patie/the-003/" target="_blank" rel="noopener"><span class="no">3</span><img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets2/the-003_s1.jpg" alt=""><span><span class="nm">キャラメルサンドクッキー</span><span class="pr"><b>3,240</b>円</span></span></a>
   </div>
 </aside>
 <div class="col">
@@ -334,11 +377,11 @@ body{background:var(--bg)}
     <a class="fv__half" href="#half"><span class="hk">半額</span><span class="off"><b>50</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span><span class="lb">アイテム<br>続々</span></a>
     <span class="eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span>
   </div>
-  <div class="fv__photos" aria-hidden="true">
-    <img src="https://image.rakuten.co.jp/patie/cabinet/c/sweets/2026/food-01040.jpg" alt="">
-    <img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets6/food-952_s1a.jpg" alt="">
-    <img src="https://image.rakuten.co.jp/patie/cabinet/c/sweets/2026/ad-sweets-5399.jpg" alt="">
-    <img src="https://image.rakuten.co.jp/patie/cabinet/food/osechi/2026/osechi-049_s1.jpg" alt="">
+  <div class="fv__photos">
+    <a href="https://item.rakuten.co.jp/patie/food-01437/" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/c/sweets/2026/food-01437.jpg" alt="銀座千疋屋 銀座3種のガトー詰合せ"><span class="cap"><small>銀座千疋屋</small><b>3種のガトー詰合せ</b></span></a>
+    <a href="https://item.rakuten.co.jp/patie/food-01266/" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets6/food-01266_s1.jpg" alt="銀座千疋屋 ショコラブラウニー"><span class="cap is-bd"><small>銀座千疋屋</small><b>ブラウニー</b></span></a>
+    <a href="https://search.rakuten.co.jp/search/mall/GODIVA/?sid=277407" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/c/sweets/2026/godiva-027.jpg" alt="GODIVA パティスリー アソートメント"><span class="cap"><small>GODIVA</small><b>パティスリー詰合せ</b></span></a>
+    <a href="https://item.rakuten.co.jp/patie/osechi-137/" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/food/osechi/2026/osechi-137_s1.jpg" alt="板前魂 おせち「極」三段重"><span class="cap"><small>板前魂</small><b>おせち「極」三段重</b></span></a>
   </div>
 </header>
 
@@ -438,6 +481,11 @@ body{background:var(--bg)}
     <span class="kicker">一年のありがとうを、おいしく</span>
     <h2>名店のお歳暮スイーツ</h2>
     <p>箱を開けた瞬間に喜ばれる、焼き菓子とスイーツ。</p>
+  </div>
+  <div class="bt" id="rank">
+    <p class="bt__head">お歳暮ランキング</p>
+    <div class="bt__rows"><a class="bt__row" href="https://item.rakuten.co.jp/patie/food-01319/" target="_blank" rel="noopener" style="--i:4"><span class="bt__no"><b class="flap" data-n="1">1</b><small>位</small></span><span class="bt__img"><img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets6/food-01319_s1.jpg" alt="" loading="lazy"></span><span class="bt__txt"><span class="bt__name">シュガーバターサンドの木 ベイクドチーズケーキ風</span><span class="bt__price"><b>756</b>円〜</span></span></a><a class="bt__row" href="https://item.rakuten.co.jp/patie/food-01235/" target="_blank" rel="noopener" style="--i:3"><span class="bt__no"><b class="flap" data-n="2">2</b><small>位</small></span><span class="bt__img"><img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets6/food-01235_s1.jpg" alt="" loading="lazy"></span><span class="bt__txt"><span class="bt__name">シュガーバターサンドの木</span><span class="bt__price"><b>450</b>円〜</span></span></a><a class="bt__row" href="https://item.rakuten.co.jp/patie/the-003/" target="_blank" rel="noopener" style="--i:2"><span class="bt__no"><b class="flap" data-n="3">3</b><small>位</small></span><span class="bt__img"><img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets2/the-003_s1.jpg" alt="" loading="lazy"></span><span class="bt__txt"><span class="bt__name">ザ・スウィーツ キャラメルサンドクッキー 20個</span><span class="bt__price"><b>3,240</b>円</span></span></a><a class="bt__row" href="https://item.rakuten.co.jp/patie/food-047-b/" target="_blank" rel="noopener" style="--i:1"><span class="bt__no"><b class="flap" data-n="4">4</b><small>位</small></span><span class="bt__img"><img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets7/food-047-b_s1.jpg" alt="" loading="lazy"></span><span class="bt__txt"><span class="bt__name">中島大祥堂 丹波焼菓子詰合せ</span><span class="bt__price"><b>2,818</b>円〜</span></span></a><a class="bt__row" href="https://item.rakuten.co.jp/patie/food-01603/" target="_blank" rel="noopener" style="--i:0"><span class="bt__no"><b class="flap" data-n="5">5</b><small>位</small></span><span class="bt__img"><img src="https://image.rakuten.co.jp/patie/cabinet/food/food6/food-01603_s1.jpg" alt="" loading="lazy"></span><span class="bt__txt"><span class="bt__name">スープボヤージュ カップスープ6個セット</span><span class="bt__price"><b>3,980</b>円</span></span></a></div>
+    <p class="bt__foot">ショップ内ランキング(11/24〜11/30集計)から、お歳暮ギフトを抜き出しています</p>
   </div>
   <div class="mosaic" id="oseiboMosaic"></div>
   <div class="btn-row"><a class="btn" href="https://www.rakuten.co.jp/patie/contents/event/oseibo/" target="_blank" rel="noopener">お歳暮特集を見る</a></div>
@@ -625,6 +673,21 @@ body{background:var(--bg)}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navs.forEach(function(a){a.classList.toggle("is-on",a.getAttribute("href")==="#"+e.target.id);});}});},{rootMargin:"-45% 0px -50% 0px"});
     ["half","coupon","oseibo","xmas","osechi"].forEach(function(id){var el=document.getElementById(id); if(el) io.observe(el);});
   }
+
+  /* お歳暮ランキング：パタパタ */
+  (function(){
+    var bt=document.querySelector(".bt");if(!bt||!("IntersectionObserver" in window))return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    bt.classList.add("is-ready");
+    var bo=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;bo.disconnect();bt.classList.add("is-on");
+      bt.querySelectorAll(".flap").forEach(function(f){
+        var n=f.getAttribute("data-n"),row=f.closest(".bt__row"),d=parseFloat(getComputedStyle(row).getPropertyValue("--i"))*450,k=0;
+        setTimeout(function(){var t=setInterval(function(){f.textContent=Math.floor(Math.random()*9)+1;if(++k>8){clearInterval(t);f.textContent=n;}},60);},d);
+      });
+    });},{threshold:.35});
+    bo.observe(bt);
+  })();
 
   /* 開催状況 */
   var st=document.getElementById("ssState"), now=new Date();
