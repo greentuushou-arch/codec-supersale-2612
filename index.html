@@ -178,13 +178,18 @@ a{color:inherit;text-decoration:none}
 .hc .pr{display:block;font-family:var(--en);font-size:44px;font-weight:500;line-height:1.15;color:var(--red);letter-spacing:-.01em}
 .hc .pr small{font-family:"Noto Sans JP";font-size:18px;font-weight:700;margin-left:2px}
 .half-grid{grid-template-columns:1fr 1fr}.hc:nth-child(4n){border-right:1px solid var(--line)}.hc:nth-child(2n){border-right:0}.hc .nm{font-size:15px}.hc .pr{font-size:36px}.hc .pr small{font-size:16px}
-.search{padding:48px 0 0;text-align:center}
-.search h3{margin:0;font-size:24px;font-weight:700;letter-spacing:.08em}
-.search ul{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none;margin:20px auto 0;padding:0;max-width:900px}
-.search li a{display:flex;align-items:center;justify-content:center;gap:8px;height:58px;border:1px solid var(--ink);border-radius:999px;background:#fff;font-size:16px;font-weight:700;letter-spacing:.04em;white-space:nowrap;transition:background .2s,color .2s}
+.search{background:var(--snow),var(--green);color:#fff;padding:48px 0 52px;text-align:center}
+.search .kicker{color:var(--gold)}
+.search h3{margin:4px 0 0;font-size:28px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.search ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:22px auto 0;padding:0}
+.search li:last-child{grid-column:span 2}
+.search li a{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:999px;background:var(--red);color:#fff;font-size:16px;font-weight:700;letter-spacing:.04em;white-space:nowrap;transition:filter .2s}
+.search li:nth-child(even) a{background:#f5c400;color:var(--ink)}
 .search li a::after{content:"";width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
-.search li a:hover{background:var(--ink);color:#fff}
-.search ul{grid-template-columns:1fr 1fr;gap:10px}.search li:last-child{grid-column:span 2}.search li a{height:54px;font-size:15px}
+.search li a:hover{filter:brightness(1.1)}
+.search .btn-row{padding-top:24px}
+.search .btn{background:#f5c400;color:var(--ink)}
+.search .btn:hover{background:#fff}
 
 /* ===== クーポン ===== */
 .cp{border-top:1px solid var(--line)}
@@ -372,9 +377,10 @@ body{background:var(--bg)}
     </div>
   </div>
   <div class="half-grid" id="halfGrid"></div>
-  <div class="wrap">
-    <div class="search">
-      <h3>ジャンルで探す</h3>
+  <div class="search">
+    <div class="wrap">
+      <span class="kicker">スーパーSALE期間だけ</span>
+      <h3>半額アイテムを探す</h3>
       <ul>
         <li><a href="https://search.rakuten.co.jp/search/event/%E3%81%8A%E8%8F%93%E5%AD%90+%E3%82%AE%E3%83%95%E3%83%88/?ev=27&sid=277407" target="_blank" rel="noopener">お菓子ギフト</a></li>
         <li><a href="https://search.rakuten.co.jp/search/event/%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC+%E3%82%AE%E3%83%95%E3%83%88/?ev=27&sid=277407" target="_blank" rel="noopener">コーヒーギフト</a></li>
@@ -382,8 +388,8 @@ body{background:var(--bg)}
         <li><a href="https://search.rakuten.co.jp/search/event/%E3%81%8A%E6%AD%B3%E6%9A%AE/?ev=27&sid=277407" target="_blank" rel="noopener">お歳暮</a></li>
         <li><a href="https://search.rakuten.co.jp/search/event/%E5%86%85%E7%A5%9D%E3%81%84/?ev=27&sid=277407" target="_blank" rel="noopener">内祝い</a></li>
       </ul>
+      <div class="btn-row"><a class="btn" href="https://search.rakuten.co.jp/search/event/?ev=27&s=5&sid=277407" target="_blank" rel="noopener">半額アイテムをすべて見る</a></div>
     </div>
-    <div class="btn-row" style="padding-bottom:64px"><a class="btn" href="https://search.rakuten.co.jp/search/event/?ev=27&s=5&sid=277407" target="_blank" rel="noopener">半額アイテムをすべて見る</a></div>
   </div>
 </section>
 
