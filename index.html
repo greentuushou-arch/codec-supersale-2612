@@ -195,13 +195,12 @@ a{color:inherit;text-decoration:none}
 .search h3{margin:4px 0 0;font-size:28px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
 .search ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:22px auto 0;padding:0}
 .search li:last-child{grid-column:span 2}
-.search li a{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:999px;background:var(--red);color:#fff;font-size:16px;font-weight:700;letter-spacing:.04em;white-space:nowrap;transition:filter .2s}
-.search li:nth-child(even) a{background:#f5c400;color:var(--ink)}
+.search li a{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:999px;background:#f5c400;color:var(--ink);font-size:16px;font-weight:700;letter-spacing:.04em;white-space:nowrap;transition:filter .2s}
 .search li a::after{content:"";width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
 .search li a:hover{filter:brightness(1.1)}
 .search .btn-row{padding-top:24px}
-.search .btn{background:#f5c400;color:var(--ink)}
-.search .btn:hover{background:#fff}
+.search .btn{background:var(--red);color:#fff}
+.search .btn:hover{background:#fff;color:var(--red)}
 
 /* ===== クーポン ===== */
 .cp{border-top:1px solid var(--line)}
@@ -349,6 +348,18 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
 .bnav a.hl,.bnav a.hl svg{color:var(--red)}
 .end{padding-bottom:110px}
 @media (min-width:1200px){.bnav{display:none}.end{padding-bottom:52px}}
+
+/* キラキラ */
+.snowfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fv__panel{overflow:hidden}
+.fv__panel .snowfx{position:absolute;z-index:0}
+.fv__panel>*:not(.snowfx){position:relative;z-index:1}
+.fv__panel>.eyes{position:absolute;z-index:2}
+.kr{position:absolute;top:-20px;display:block;width:var(--sz);height:var(--sz);opacity:0;animation:krfall var(--du) linear var(--dl) infinite}
+.kr--s{background:linear-gradient(135deg,#fff4cf,#d4b064);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.kr--d{background:#fff;border-radius:50%}
+@keyframes krfall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.95}50%{opacity:.5}60%{opacity:1}90%{opacity:.8}100%{transform:translateY(var(--fall)) rotate(200deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.kr{animation:none;opacity:.7;top:var(--y)}}
 </style>
 </head>
 <body>
@@ -386,10 +397,12 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
     <a class="rrk" href="https://item.rakuten.co.jp/patie/the-003/" target="_blank" rel="noopener"><span class="no">3</span><img src="https://image.rakuten.co.jp/patie/cabinet/food/sweets2/the-003_s1.jpg" alt=""><span><span class="nm">キャラメルサンドクッキー</span><span class="pr"><b>3,240</b>円</span></span></a>
   </div>
 </aside>
+<div class="snowfx" id="snowBody" aria-hidden="true"></div>
 <div class="col">
 
 <header class="fv">
   <div class="fv__panel">
+    <div class="snowfx" id="snowFv" aria-hidden="true"></div>
     <a class="fv__logo" href="https://www.rakuten.co.jp/patie/" target="_blank" rel="noopener"><img src="images/logo_01.svg" alt="コードシー by ソムリエアットギフト" width="150" height="28"></a>
     <h1 class="fv__ss" aria-label="楽天スーパーSALE"><span class="r1"><span class="fv__rk">Rakuten</span>スーパー</span><span class="fv__sale">SALE</span></h1>
     <div class="fv__date">
@@ -729,6 +742,19 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
     var bn=function(){bnav.classList.toggle("on",window.scrollY>window.innerHeight*0.6);};
     window.addEventListener("scroll",bn,{passive:true});bn();
   }
+
+  /* キラキラを降らせる */
+  function snow(el,n,fall){
+    if(!el)return;
+    var h="";
+    for(var i=0;i<n;i++){
+      var star=Math.random()<.55, sz=star?(12+Math.random()*16):(4+Math.random()*5);
+      h+='<i class="kr '+(star?'kr--s':'kr--d')+'" style="left:'+(Math.random()*100).toFixed(1)+'%;--sz:'+sz.toFixed(1)+'px;--du:'+(7+Math.random()*7).toFixed(1)+'s;--dl:-'+(Math.random()*14).toFixed(1)+'s;--fall:'+fall+';--y:'+(Math.random()*90).toFixed(0)+'%"></i>';
+    }
+    el.innerHTML=h;
+  }
+  snow(document.getElementById("snowBody"),64,"105vh");
+  snow(document.getElementById("snowFv"),30,"720px");
 
   /* 開催状況 */
   var st=document.getElementById("ssState"), now=new Date();
