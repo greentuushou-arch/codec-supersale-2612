@@ -341,7 +341,7 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
 .rrk .pr b{font-family:var(--en);font-weight:600;font-size:20px}
 
 /* SP 下部固定メニュー */
-.bnav{position:fixed;left:50%;bottom:0;z-index:50;width:min(100%,var(--col));display:grid;grid-template-columns:repeat(5,1fr);background:rgba(248,243,234,.97);border-top:2px solid var(--red);padding-bottom:env(safe-area-inset-bottom);transform:translate(-50%,110%);transition:transform .35s ease}
+.bnav{position:fixed;left:50%;bottom:0;z-index:50;width:min(100%,var(--col));display:grid;grid-template-columns:repeat(4,1fr);background:rgba(248,243,234,.97);border-top:2px solid var(--red);padding-bottom:env(safe-area-inset-bottom);transform:translate(-50%,110%);transition:transform .35s ease}
 .bnav.on{transform:translate(-50%,0)}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:14px;font-weight:500;line-height:1.3;letter-spacing:0;color:var(--ink);white-space:nowrap}
 .bnav a svg{width:22px;height:22px;color:var(--green)}
@@ -360,6 +360,21 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
 .kr--d{background:#fff;border-radius:50%}
 @keyframes krfall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.95}50%{opacity:.5}60%{opacity:1}90%{opacity:.8}100%{transform:translateY(var(--fall)) rotate(200deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.kr{animation:none;opacity:.7;top:var(--y)}}
+
+/* LINEお友だちクーポン */
+.line-cp{display:flex;flex-direction:column;align-items:center;margin:22px 0 0;padding:24px 20px 22px;border-radius:18px;background:#06c755;color:#fff;text-align:center;transition:transform .2s}
+.line-cp:hover{transform:translateY(-2px)}
+.line-cp .lc-k{font-size:17px;font-weight:700;letter-spacing:.1em}
+.line-cp .lc-t{margin-top:4px;font-size:min(8.4cqw,36px);font-weight:700;letter-spacing:.06em;line-height:1.25;white-space:nowrap}
+.line-cp .lc-p{margin-top:8px;font-size:15px;font-weight:500;line-height:1.6}
+.line-cp .lc-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;margin-top:16px;padding:13px 4px;border-radius:999px;background:#fff;color:#06a648;font-size:18px;font-weight:700;letter-spacing:.06em}
+.line-cp .lc-b svg{width:26px;height:26px;color:#06c755}
+.bnav a.ln,.bnav a.ln svg{color:#06a648}
+.rail__line{display:flex;align-items:center;gap:10px;margin-top:22px;padding:12px 14px;border-radius:12px;background:#06c755;color:#fff;text-align:left;font-size:18px;font-weight:700;letter-spacing:.06em;line-height:1.3;transition:transform .2s}
+.rail__line:hover{transform:translateY(-2px)}
+.rail__line svg{flex:none;width:34px;height:34px;color:#fff}
+.rail__line small{display:block;font-size:14px;font-weight:500;letter-spacing:.04em}
+@media (min-width:1200px) and (max-height:820px){.rail--l .eyes{display:none}.rail__line{margin-top:14px;padding:9px 12px}}
 </style>
 </head>
 <body>
@@ -367,6 +382,7 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
   <symbol id="i-crown" viewBox="0 0 34 34"><path d="M4 11l7 6 6-10 6 10 7-6-3 16H7z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M7 30h20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="i-tag" viewBox="0 0 34 34"><path d="M4 5h12l14 14-11 11L5 16z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="11" cy="11" r="2.6" fill="currentColor"/></symbol>
   <symbol id="i-ticket" viewBox="0 0 34 34"><path d="M3 9h28v5a3 3 0 0 0 0 6v5H3v-5a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 9v16" stroke="currentColor" stroke-width="2" stroke-dasharray="2.5 2.5"/></symbol>
+  <symbol id="i-line" viewBox="0 0 34 34"><path d="M17 4C9 4 3 9 3 15.5c0 5.6 4.6 10 11 11.2l-.6 4.3 5.6-4.2C26.6 26 31 21.3 31 15.5 31 9 25 4 17 4z" fill="currentColor"/><path d="M9.5 12.5v6h3.5M15.5 12.5v6M18.5 18.5v-6l4 6v-6M28.5 12.5h-3.5v6h3.5M25 15.5h3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-tree" viewBox="0 0 34 34"><path d="M17 3l7 9h-4l6 8h-5l6 8H7l6-8H8l6-8h-4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 28v4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="i-box" viewBox="0 0 34 34"><rect x="4" y="6" width="26" height="23" rx="2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M4 14h26M4 21.5h26" stroke="currentColor" stroke-width="2.2"/></symbol>
 </svg>
@@ -378,10 +394,12 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
     <li><a href="#ranking">お歳暮ランキング</a></li>
     <li><a href="#half">半額アイテム</a></li>
     <li><a href="#coupon">カタログギフトクーポン</a></li>
+    <li><a href="#line">LINEお友だちクーポン</a></li>
     <li><a href="#oseibo">お歳暮</a></li>
     <li><a href="#xmas">クリスマスケーキ</a></li>
     <li><a href="#osechi">おせち</a></li>
   </ul>
+  <a class="rail__line" href="https://link.rakuten.co.jp/0/112/083/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-line"/></svg><span><small>お友だち追加でクーポン</small>LINEに登録する</span></a>
   <span class="eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span>
 </aside>
 <aside class="rail rail--r">
@@ -511,6 +529,12 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
       </div>
     </div>
 
+    <a class="line-cp" id="line" href="https://link.rakuten.co.jp/0/112/083/" target="_blank" rel="noopener">
+      <span class="lc-k">LINEお友だち追加で</span>
+      <span class="lc-t">クーポンがもらえる</span>
+      <span class="lc-p">お店のLINEをお友だち追加すると届きます</span>
+      <span class="lc-b"><svg aria-hidden="true"><use href="#i-line"/></svg>お友だち追加する</span>
+    </a>
 
     <h3 class="cat-h">プレミアムカタログギフト</h3>
     <div class="cat-grid" id="catGrid"></div>
@@ -593,8 +617,7 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
   <a href="#ranking"><svg><use href="#i-crown"/></svg>ランキング</a>
   <a href="#half" class="hl"><svg><use href="#i-tag"/></svg>半額</a>
   <a href="#coupon"><svg><use href="#i-ticket"/></svg>クーポン</a>
-  <a href="#xmas"><svg><use href="#i-tree"/></svg>クリスマス</a>
-  <a href="#osechi"><svg><use href="#i-box"/></svg>おせち</a>
+  <a href="https://link.rakuten.co.jp/0/112/083/" class="ln" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINE</a>
 </nav>
 <script>
 (function(){
@@ -718,7 +741,7 @@ a.rail__cap{display:block;transition:color .2s}a.rail__cap:hover{color:var(--gol
   var navs=[].slice.call(document.querySelectorAll(".rail__nav a"));
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navs.forEach(function(a){a.classList.toggle("is-on",a.getAttribute("href")==="#"+e.target.id);});}});},{rootMargin:"-45% 0px -50% 0px"});
-    ["ranking","half","coupon","oseibo","xmas","osechi"].forEach(function(id){var el=document.getElementById(id); if(el) io.observe(el);});
+    ["ranking","half","coupon","line","oseibo","xmas","osechi"].forEach(function(id){var el=document.getElementById(id); if(el) io.observe(el);});
   }
 
   /* お歳暮ランキング：パタパタ */
