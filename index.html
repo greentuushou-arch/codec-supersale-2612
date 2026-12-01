@@ -66,9 +66,10 @@ a{color:inherit;text-decoration:none}
 .fv__panel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 32px;color:#fff;text-align:center}
 .fv__logo{margin-bottom:30px}
 .fv__logo img{height:28px;width:auto;filter:brightness(0) invert(1)}
-.fv__rk{font-family:var(--en);font-size:40px;font-weight:500;letter-spacing:.08em;line-height:1}
-.fv__ss{margin:14px 0 0;font-size:112px;font-weight:700;line-height:1.02;letter-spacing:.02em}
-.fv__ss span{display:block}
+.fv__ss{margin:0;line-height:.9}
+.fv__ss .r1{display:block;font-size:min(5.6vw,74px);font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.fv__rk{font-family:var(--en);font-weight:600;letter-spacing:0}
+.fv__sale{display:block;font-family:var(--en);font-weight:600;font-size:min(17vw,224px);letter-spacing:-.03em;line-height:.86;margin-top:6px}
 .fv__panel .eyes{position:absolute;font-size:30px;right:32px;bottom:30px}
 .fv__date{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.5);width:min(100%,420px);white-space:nowrap}
 .fv__date .en{font-size:30px;font-weight:500}
@@ -87,8 +88,8 @@ a{color:inherit;text-decoration:none}
   .fv__panel{padding:44px 20px 40px}
   .fv__logo{top:auto;bottom:auto;position:static;transform:none;margin-bottom:22px}
   .fv__logo img{height:24px}
-  .fv__rk{font-size:28px}
-  .fv__ss{font-size:76px}
+  .fv__ss .r1{font-size:min(11.2vw,60px)}
+  .fv__sale{font-size:min(33vw,190px)}
   .fv__panel .eyes{font-size:22px;right:20px;bottom:auto;top:20px}
   .fv__date{gap:8px;margin-top:20px;padding-top:18px}
   .fv__date .en{font-size:24px}.fv__date small{font-size:14px}
@@ -174,9 +175,9 @@ a{color:inherit;text-decoration:none}
 .hc:hover{background:#fcf8f1}
 .hc img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .hc .nm{display:block;margin-top:12px;padding:0 10px;font-size:16px;font-weight:500;line-height:1.5}
-.hc .pr{display:block;font-family:var(--en);font-size:34px;font-weight:500;line-height:1.25}
-.hc .pr small{font-family:"Noto Sans JP";font-size:16px;margin-left:2px}
-@media (max-width:760px){.half-grid{grid-template-columns:1fr 1fr}.hc:nth-child(4n){border-right:1px solid var(--line)}.hc:nth-child(2n){border-right:0}.hc .nm{font-size:15px}.hc .pr{font-size:30px}}
+.hc .pr{display:block;font-family:var(--en);font-size:44px;font-weight:500;line-height:1.15;color:var(--red);letter-spacing:-.01em}
+.hc .pr small{font-family:"Noto Sans JP";font-size:18px;font-weight:700;margin-left:2px}
+@media (max-width:760px){.half-grid{grid-template-columns:1fr 1fr}.hc:nth-child(4n){border-right:1px solid var(--line)}.hc:nth-child(2n){border-right:0}.hc .nm{font-size:15px}.hc .pr{font-size:36px}.hc .pr small{font-size:16px}}
 .search{padding:48px 0 0;text-align:center}
 .search h3{margin:0;font-size:24px;font-weight:700;letter-spacing:.08em}
 .search ul{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none;margin:20px auto 0;padding:0;max-width:900px}
@@ -257,8 +258,7 @@ a{color:inherit;text-decoration:none}
 <header class="fv">
   <div class="fv__panel">
     <a class="fv__logo" href="https://www.rakuten.co.jp/patie/" target="_blank" rel="noopener"><img src="images/logo_01.svg" alt="コードシー by ソムリエアットギフト" width="150" height="28"></a>
-    <span class="fv__rk">Rakuten</span>
-    <h1 class="fv__ss"><span>スーパー</span><span>SALE</span></h1>
+    <h1 class="fv__ss" aria-label="楽天スーパーSALE"><span class="r1"><span class="fv__rk">Rakuten</span>スーパー</span><span class="fv__sale">SALE</span></h1>
     <div class="fv__date">
       <span><span class="en">12.4</span><small>(金)20:00</small></span>
       <span class="to">―</span>
@@ -309,7 +309,6 @@ a{color:inherit;text-decoration:none}
       <h2>半額</h2>
       <span class="off"><b>50</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span>
     </div>
-    <p>レビューで選ばれている半額アイテムです。</p>
   </div>
   <div class="half-grid" id="halfGrid"></div>
   <div class="wrap">
