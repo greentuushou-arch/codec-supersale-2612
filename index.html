@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>楽天スーパーSALE｜コードシーギフトセレクション</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f1a17;
+  --paper:#fbf7f0;
+  --paper-deep:#f4ede1;
+  --red:#b3121f;
+  --green:#1d5a43;
+  --gold:#d9b45a;
+  --line:rgba(31,26,23,.16);
+  --en:"Jost","Noto Sans JP",sans-serif;
+  --snow:radial-gradient(circle,rgba(255,255,255,.55) 1.6px,transparent 2.2px) 0 0/46px 46px,radial-gradient(circle,rgba(255,255,255,.32) 1.2px,transparent 1.8px) 23px 23px/46px 46px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;font-weight:400;line-height:1.85;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.en{font-family:var(--en);letter-spacing:.02em}
+.ib{display:inline-block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+@media (max-width:760px){.wrap{padding:0 20px}}
+
+/* 共通：%OFF・円OFF */
+.off{display:inline-flex;align-items:center;line-height:1;white-space:nowrap}
+.off>b{font-family:var(--en);font-weight:500;font-size:1em;line-height:.8;letter-spacing:-.02em}
+.off__u{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.04em;margin-left:.06em}
+.off__u i{font-style:normal;display:block;line-height:.9}
+.off__u .p{font-family:var(--en);font-weight:500;font-size:.6em}
+.off__u .y{font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:.5em;line-height:1}
+.off__u .o{font-family:var(--en);font-weight:600;font-size:.4em;letter-spacing:.02em}
+
+/* 目玉 */
+.eyes{display:inline-flex;gap:.12em;vertical-align:middle}
+.eye{position:relative;display:block;width:1em;height:1.16em;border-radius:50%;background:#fff;border:.07em solid var(--ink);overflow:hidden}
+.eye i{position:absolute;top:50%;left:50%;width:48%;height:42%;margin:-21% 0 0 -24%;border-radius:50%;background:var(--ink);transition:transform .12s ease-out}
+
+/* 見出し */
+.sec{padding:64px 0}
+@media (max-width:760px){.sec{padding:52px 0}}
+.head{text-align:center;margin-bottom:32px}
+.kicker{display:block;font-size:14px;font-weight:500;letter-spacing:.24em;color:var(--red)}
+.head h2{margin:6px 0 0;font-size:34px;font-weight:700;line-height:1.45;letter-spacing:.06em;word-break:auto-phrase}
+.head p{margin:12px 0 0;font-size:16px;word-break:auto-phrase}
+@media (max-width:760px){.head h2{font-size:26px}.head p{font-size:15.5px}}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.ribbon{display:block;height:10px;border:0;margin:0;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#fff 28px 34px,var(--green) 34px 62px,#fff 62px 68px)}
+
+/* ボタン */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:280px;padding:15px 34px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:700;letter-spacing:.08em;transition:background .2s}
+.btn::after{content:"";width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.btn:hover{background:var(--red)}
+.btn-row{text-align:center;margin-top:36px}
+
+/* ===== FV ===== */
+.fv{position:relative;background:var(--snow),var(--red);color:#fff;text-align:center;overflow:hidden}
+.fv .ribbon{position:relative;z-index:2}
+.fv__bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;max-width:1120px;margin:0 auto;padding:18px 28px}
+.fv__bar img{height:30px;width:auto;filter:brightness(0) invert(1)}
+.fv__bar span{display:none}
+.orn{position:absolute;top:10px;display:flex;flex-direction:column;align-items:center;z-index:1}
+.orn::before{content:"";width:1px;background:var(--gold);height:var(--h,80px)}
+.orn b{display:block;width:var(--s,54px);height:var(--s,54px);border-radius:50%;background:var(--c,var(--gold));position:relative;margin-top:6px}
+.orn b::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:9px;margin-left:-7px;background:var(--gold);border-radius:2px}
+.orn .eyes{position:absolute;top:50%;left:50%;transform:translate(-50%,-42%);font-size:calc(var(--s,54px) * .3)}
+.orn.o1{left:5%;--h:150px;--s:68px;--c:#fff}
+.orn.o2{left:16%;--h:92px;--s:40px;--c:var(--gold)}
+.orn.o3{right:15%;--h:96px;--s:46px;--c:var(--green)}
+.orn.o4{right:5%;--h:40px;--s:72px;--c:#fff}
+.fv__lead{position:relative;z-index:2;margin:40px 0 0;font-size:20px;font-weight:700;letter-spacing:.14em}
+.fv__title{position:relative;z-index:2;display:block;margin:14px 0 0;line-height:1}
+.fv__rk{display:block;font-family:var(--en);font-weight:500;font-size:44px;letter-spacing:.06em}
+.fv__ss{display:block;margin-top:6px;font-size:128px;font-weight:700;letter-spacing:.02em;line-height:1.05}
+.fv__half{display:inline-flex;align-items:center;gap:18px;margin-top:26px;padding:12px 38px 14px;background:#fff;color:var(--red);border-radius:999px}
+.fv__half .lb{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:.06em;text-align:left;line-height:1.35}
+.fv__half .hk{font-size:60px;font-weight:700;letter-spacing:.04em;line-height:1}
+.fv__half .off{font-size:78px}
+.fv__copy{margin:22px auto 0;font-size:19px;font-weight:500;letter-spacing:.08em;padding:0 20px}
+.fv__period{display:inline-flex;align-items:center;gap:14px;margin-top:16px;padding:12px 26px;border:1px solid #fff;border-radius:999px;font-weight:500}
+.fv__period .en{font-size:26px;font-weight:500}
+.fv__period small{font-size:16px}
+.fv__period .arr{width:26px;height:1px;background:#fff;position:relative}
+.fv__period .arr::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid #fff;border-right:1px solid #fff;transform:rotate(45deg)}
+.fv__state{display:block;margin-top:14px;font-size:22px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+.fv__items{display:flex;justify-content:center;align-items:flex-end;gap:2%;max-width:1060px;margin:40px auto 0;padding:0 20px}
+.fv__items img{width:18%;height:auto}
+.fv__items img:nth-child(5){width:9%}
+@media (max-width:760px){
+  .fv__bar{padding:14px 20px}.fv__bar img{height:24px}.fv__bar span{display:none}
+  .orn{top:262px}.orn::before{display:none}.orn.o2,.orn.o4{display:none}
+  .orn.o1{left:auto;right:5%;--s:48px}.orn.o3{right:auto;left:6%;--s:34px;top:276px}
+  .fv__lead{margin-top:34px;font-size:16px}
+  .fv__rk{font-size:28px}
+  .fv__ss{font-size:70px;line-height:1.08}
+  .fv__half{gap:10px;padding:8px 22px 10px;margin-top:20px}
+  .fv__half .lb{font-size:15px}.fv__half .hk{font-size:40px}.fv__half .off{font-size:54px}
+  .fv__copy{font-size:16px}
+  .fv__period{gap:10px;padding:10px 18px}.fv__period .en{font-size:21px}.fv__period small{font-size:14px}.fv__period .arr{width:16px}
+  .fv__state{font-size:20px}
+  .fv__items{margin-top:28px;gap:1%}.fv__items img{width:21%}.fv__items img:nth-child(5){display:none}
+}
+
+/* 目次 */
+.toc{background:var(--paper);border-bottom:1px solid var(--line)}
+.toc ul{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;list-style:none;margin:0 auto;padding:20px 20px;max-width:1120px}
+.toc a{display:block;padding:9px 20px;border:1px solid var(--ink);border-radius:999px;font-size:15px;font-weight:500;letter-spacing:.06em;white-space:nowrap;transition:background .2s,color .2s}
+.toc a:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:760px){.toc ul{gap:8px;padding:16px 12px}.toc a{padding:8px 14px;font-size:14px}}
+
+/* ===== クーポン ===== */
+.cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ticket{position:relative;background:#fff;border:1px solid var(--ink);border-radius:18px;text-align:center;padding:0 0 26px;overflow:hidden}
+.ticket__band{display:block;background:var(--ink);color:var(--paper);font-size:16px;font-weight:700;letter-spacing:.12em;padding:10px 8px}
+.ticket__band.is-ss{background:var(--red)}
+.ticket__band.is-gr{background:var(--green)}
+.ticket__cond{margin:20px 0 0;font-size:17px;font-weight:500}
+.ticket__cond .en{font-size:26px;font-weight:500}
+.ticket .off{font-size:84px;margin:10px 0 0;color:var(--red)}
+.ticket .off__u .y{font-size:.42em}
+.ticket .cbtn{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;padding:13px 30px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:700;letter-spacing:.06em;transition:background .2s}
+.ticket .cbtn:hover{background:var(--red)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:118px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1px solid var(--ink)}
+.ticket::before{left:-12px}.ticket::after{right:-12px}
+.cp-note{margin:18px 0 0;text-align:center;font-size:14px}
+@media (max-width:900px){.cp-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}.ticket .off{font-size:78px}}
+
+/* カタログ一覧 */
+.cat-wrap{margin-top:56px}
+.cat-wrap h3{margin:0;text-align:center;font-size:24px;font-weight:700;letter-spacing:.06em}
+.cat-wrap>p{margin:8px 0 0;text-align:center}
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:26px}
+.cat{display:block;text-align:center}
+.cat img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.cat .cs{display:block;margin-top:10px;font-size:15px;font-weight:500}
+.cat .pr{display:block;font-family:var(--en);font-size:30px;font-weight:500;line-height:1.2}
+.cat .pr small{font-family:"Noto Sans JP";font-size:16px;font-weight:500;margin-left:2px}
+.cat .hit{display:block;margin-top:6px;font-size:14px;font-weight:500;color:var(--red)}
+@media (max-width:900px){.cat-grid{grid-template-columns:repeat(3,1fr);gap:18px 14px}}
+@media (max-width:560px){.cat-grid{grid-template-columns:repeat(2,1fr)}.cat .pr{font-size:28px}}
+
+.mix{display:grid;grid-template-columns:repeat(3,1fr);margin:22px auto 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.mix-row{padding:22px 16px;text-align:center}
+.mix-row+.mix-row{border-left:1px solid var(--line)}
+.mix-row b{display:block;font-size:17px;font-weight:700;line-height:1.6}
+.mix-row .f{display:block;margin-top:4px;font-size:15px}
+.mix-row .sum{display:block;margin-top:6px;font-size:15px;font-weight:500}
+.mix-row .sum .en{font-size:22px}
+.mix-row .ok{margin-top:8px;color:var(--red)}
+.mix-row .ok .off{font-size:48px}
+@media (max-width:760px){.mix{grid-template-columns:1fr}.mix-row+.mix-row{border-left:0;border-top:1px solid var(--line)}.mix-row{padding:20px 4px}}
+.mix-cap{margin:30px 0 0;text-align:center;font-size:20px;font-weight:700}
+
+/* BOX */
+.box-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:26px}
+.box{display:block;text-align:center}
+.box img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.box .nm{display:block;margin-top:12px;font-size:16px;font-weight:500;line-height:1.6}
+.box .pr{display:block;font-family:var(--en);font-size:32px;font-weight:500;line-height:1.3}
+.box .pr small{font-family:"Noto Sans JP";font-size:16px;margin-left:2px}
+@media (max-width:760px){.box-grid{grid-template-columns:repeat(2,1fr);gap:24px 14px}.box .nm{font-size:15px}.box .pr{font-size:28px}}
+
+/* ===== 写真モザイク(お歳暮・クリスマス) ===== */
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense}
+.tile{position:relative;display:block;overflow:hidden;aspect-ratio:1/1;background:var(--paper-deep)}
+.tile.wide{grid-column:span 2;grid-row:span 2}
+.tile.wide.r{grid-column:3/span 2}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover img{transform:scale(1.05)}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(to top,rgba(20,16,10,.78),rgba(20,16,10,0));color:#fff;text-align:left;line-height:1.5}
+.tile .br{display:block;font-size:17px;font-weight:700;letter-spacing:.04em;word-break:auto-phrase}
+.tile .ds{word-break:auto-phrase}
+.tile .ds{display:block;font-size:14px;opacity:.92}
+.tile .pr{display:block;margin-top:2px;font-family:var(--en);font-size:22px;font-weight:500}
+.tile .pr small{font-family:"Noto Sans JP";font-size:14px;margin-left:2px}
+.tile.wide .br{font-size:24px}.tile.wide .ds{font-size:16px}.tile.wide .pr{font-size:30px}
+.tile.wide .cap{padding:70px 26px 22px}
+@media (max-width:760px){
+  .mosaic{grid-template-columns:repeat(2,1fr)}
+  .tile.wide,.tile.wide.r{grid-column:span 2;grid-row:span 2}
+  .tile .cap{padding:36px 12px 12px}
+  .tile .br{font-size:14px;letter-spacing:0}.tile .ds{font-size:14px}.tile .pr{font-size:20px}
+  .tile.wide .br{font-size:20px}.tile.wide .pr{font-size:26px}.tile.wide .cap{padding:50px 18px 16px}
+}
+.photo-sec{padding-bottom:0}
+.photo-sec .btn-row{margin:0;padding:36px 0 64px}
+@media (max-width:760px){.photo-sec .btn-row{padding:30px 0 52px}}
+
+/* お歳暮・クリスマスの帯 */
+.season-xmas{background:var(--snow),var(--green);color:#fff}
+.season-xmas .kicker{color:var(--gold)}
+.season-xmas .btn{background:#fff;color:var(--green)}
+.season-xmas .btn:hover{background:var(--gold);color:var(--ink)}
+
+/* ===== おせち ===== */
+.osechi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+.oc{display:block;text-align:center}
+.oc img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.oc .ppl{display:block;margin-top:12px;font-size:14px;font-weight:500;color:var(--green);letter-spacing:.08em}
+.oc .nm{display:block;font-size:16px;font-weight:700;line-height:1.55}
+.oc .pr{display:block;margin-top:2px;font-family:var(--en);font-size:34px;font-weight:500;line-height:1.2}
+.oc .pr small{font-family:"Noto Sans JP";font-size:16px;margin-left:2px}
+@media (max-width:760px){.osechi-grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}.oc .nm{font-size:15px}.oc .pr{font-size:30px}}
+
+/* ===== 半額 ===== */
+.half{padding-top:0}
+.half-top{background:var(--snow),var(--red);color:#fff;text-align:center;padding:48px 20px 44px;margin-bottom:44px}
+.half-top .kicker{color:var(--gold)}
+.half-top .big{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:6px}
+.half-top h2{margin:0;font-size:96px;font-weight:700;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.half-top .off{font-size:120px;color:var(--gold)}
+.half-top .eyes{font-size:30px;align-self:flex-start}
+.half-top p{margin:16px 0 0;font-size:17px;font-weight:500;word-break:auto-phrase}
+@media (max-width:760px){.half-top{padding:38px 16px 34px;margin-bottom:36px}.half-top .big{gap:10px}.half-top h2{font-size:54px}.half-top .off{font-size:74px}.half-top .eyes{font-size:18px}.half-top p{font-size:15.5px}}
+.half-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+.hc{display:block;text-align:center}
+.hc img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
+.hc .nm{display:block;margin-top:12px;font-size:16px;font-weight:500;line-height:1.55}
+.hc .pr{display:block;font-family:var(--en);font-size:34px;font-weight:500;line-height:1.25}
+.hc .pr small{font-family:"Noto Sans JP";font-size:16px;margin-left:2px}
+@media (max-width:760px){.half-grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}.hc .nm{font-size:15px}.hc .pr{font-size:31px}}
+.search{margin-top:52px;text-align:center}
+.search h3{margin:0;font-size:24px;font-weight:700;letter-spacing:.06em}
+.search p{margin:6px 0 0}
+.search ul{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none;margin:22px auto 0;padding:0;max-width:900px}
+.search li a{display:flex;align-items:center;justify-content:center;gap:8px;height:58px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);font-size:16px;font-weight:700;letter-spacing:.04em;white-space:nowrap;transition:background .2s,color .2s}
+.search li a::after{content:"";width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.search li a:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:760px){.search ul{grid-template-columns:repeat(2,1fr);gap:10px}.search li:last-child{grid-column:span 2}.search li a{height:54px;font-size:15px}}
+
+/* 特集バナー */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;margin:0;padding:0}
+.feat-grid img{width:100%;height:auto;transition:opacity .2s}
+.feat-grid a:hover img{opacity:.85}
+@media (max-width:760px){.feat-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+
+/* 締め */
+.end{background:var(--snow),var(--red);color:#fff;text-align:center;padding:64px 20px 56px}
+.end h2{margin:0;font-size:34px;font-weight:700;letter-spacing:.08em}
+.end .eyes{font-size:34px;margin:0 0 16px}
+.end p{margin:10px 0 0;font-size:16px}
+.end .btn{margin-top:26px}
+.end .logo{display:inline-block;margin-top:40px}
+.end .logo img{height:34px;width:auto;filter:brightness(0) invert(1)}
+.end .btn{background:#fff;color:var(--red)}
+.end .btn:hover{background:var(--gold);color:var(--ink)}
+.end small{display:block;margin-top:10px;font-size:14px}
+@media (max-width:760px){.end h2{font-size:26px}}
+.notes{max-width:900px;margin:0 auto;padding:28px 20px 0;font-size:14px;line-height:1.8;text-align:center}
+.notes p{margin:0}
+
+@media (prefers-reduced-motion:reduce){.tile img,.eye i{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== FV ===== -->
+<header class="fv">
+  <hr class="ribbon">
+  <span class="orn o1" aria-hidden="true"><b><span class="eyes"><span class="eye"><i></i></span><span class="eye"><i></i></span></span></b></span>
+  <span class="orn o2" aria-hidden="true"><b></b></span>
+  <span class="orn o3" aria-hidden="true"><b></b></span>
+  <span class="orn o4" aria-hidden="true"><b><span class="eyes"><span class="eye"><i></i></span><span class="eye"><i></i></span></span></b></span>
+  <div class="fv__bar">
+    <a href="https://www.rakuten.co.jp/patie/" target="_blank" rel="noopener"><img src="images/logo_01.svg" alt="コードシー by ソムリエアットギフト" width="160" height="30"></a>
+    <span>コードシーギフトセレクション</span>
+  </div>
+  <p class="fv__lead">1年でいちばん、贈りものが多い季節に</p>
+  <h1 class="fv__title">
+    <span class="fv__rk">Rakuten</span>
+    <span class="fv__ss">スーパーSALE</span>
+  </h1>
+  <a class="fv__half" href="#half">
+    <span class="lb">期間限定<br>アイテム続々</span>
+    <span class="hk">半額</span>
+    <span class="off"><b>50</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span>
+  </a>
+  <p class="fv__copy"><span class="ib">お歳暮も、クリスマスも、お正月も。</span><span class="ib">準備はまとめて、この1週間に。</span></p>
+  <div class="fv__period">
+    <span><span class="en">12.4</span><small>(金)20:00</small></span>
+    <span class="arr" aria-hidden="true"></span>
+    <span><span class="en">12.11</span><small>(金)1:59</small></span>
+  </div>
+  <span class="fv__state" id="ssState">12月4日(金)20:00 スタート</span>
+  <div class="fv__items" aria-hidden="true">
+    <img src="images/top_food-047-b.png" alt="" width="700" height="479">
+    <img src="images/top_marutaka-409.png" alt="" width="700" height="469">
+    <img src="images/top_ad-sweets-5293.png" alt="" width="700" height="700">
+    <img src="images/top_food-01539_2.png" alt="" width="700" height="516">
+    <img src="images/top_food-050.png" alt="" width="377" height="700">
+  </div>
+</header>
+<hr class="ribbon">
+
+<nav class="toc" aria-label="ページ内メニュー">
+  <ul>
+    <li><a href="#half">半額アイテム</a></li>
+    <li><a href="#coupon">カタログギフトクーポン</a></li>
+    <li><a href="#oseibo">お歳暮</a></li>
+    <li><a href="#xmas">クリスマス</a></li>
+    <li><a href="#osechi">おせち</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ===== 半額 ===== -->
+<section class="sec half" id="half">
+  <div class="half-top">
+    <span class="kicker">スーパーSALE期間だけ</span>
+    <div class="big">
+      <h2>半額</h2>
+      <span class="off"><b>50</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span>
+      <span class="eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span>
+    </div>
+    <p>ちょっとしたお返しや手土産に。レビューで選ばれている半額アイテムです。</p>
+  </div>
+  <div class="wrap">
+    <div class="half-grid" id="halfGrid"></div>
+
+    <div class="search">
+      <h3>ジャンルで探す</h3>
+      <p>半額対象の商品だけを表示します。</p>
+      <ul>
+        <li><a href="https://search.rakuten.co.jp/search/event/%E3%81%8A%E8%8F%93%E5%AD%90+%E3%82%AE%E3%83%95%E3%83%88/?ev=27&sid=277407" target="_blank" rel="noopener">お菓子ギフト</a></li>
+        <li><a href="https://search.rakuten.co.jp/search/event/%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC+%E3%82%AE%E3%83%95%E3%83%88/?ev=27&sid=277407" target="_blank" rel="noopener">コーヒーギフト</a></li>
+        <li><a href="https://search.rakuten.co.jp/search/event/%E6%B4%97%E5%89%A4/?ev=27&sid=277407" target="_blank" rel="noopener">洗剤</a></li>
+        <li><a href="https://search.rakuten.co.jp/search/event/%E3%81%8A%E6%AD%B3%E6%9A%AE/?ev=27&sid=277407" target="_blank" rel="noopener">お歳暮</a></li>
+        <li><a href="https://search.rakuten.co.jp/search/event/%E5%86%85%E7%A5%9D%E3%81%84/?ev=27&sid=277407" target="_blank" rel="noopener">内祝い</a></li>
+      </ul>
+      <div class="btn-row"><a class="btn" href="https://search.rakuten.co.jp/search/event/?ev=27&s=5&sid=277407" target="_blank" rel="noopener">半額アイテムをすべて見る</a></div>
+    </div>
+  </div>
+</section>
+
+
+<hr class="rule">
+
+<!-- ===== カタログギフトクーポン ===== -->
+<section class="sec cp" id="coupon">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">選んでもらえる贈りもの</span>
+      <h2>カタログギフトに使えるクーポン</h2>
+      <p>クーポンは、すべて対象のカタログギフトに使えます。内祝いもお歳暮も、まとめて贈るほどおトクです。</p>
+    </div>
+    <div class="cp-grid">
+      <div class="ticket">
+        <span class="ticket__band">カタログギフト</span>
+        <p class="ticket__cond">対象のカタログギフトに</p>
+        <span class="off"><b>88</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>
+        <div><a class="cbtn" href="https://coupon.rakuten.co.jp/getCoupon?getkey=RVpSWi1VSkE5LVVEUlItWFFXMQ--&rt=" target="_blank" rel="noopener">クーポンを獲得する</a></div>
+      </div>
+      <div class="ticket is-main">
+        <span class="ticket__band is-ss">スーパーSALE期間だけ</span>
+        <p class="ticket__cond"><span class="en">35,000</span>円以上で</p>
+        <span class="off"><b>1,000</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>
+        <div><a class="cbtn" href="https://coupon.rakuten.co.jp/getCoupon?getkey=SUo0Ty1XSlNOLU1XQk0tRU45Ug--&rt=" target="_blank" rel="noopener">クーポンを獲得する</a></div>
+      </div>
+      <div class="ticket">
+        <span class="ticket__band is-gr">カタログギフト</span>
+        <p class="ticket__cond"><span class="en">50,000</span>円以上で</p>
+        <span class="off"><b>2,000</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>
+        <div><a class="cbtn" href="https://coupon.rakuten.co.jp/getCoupon?getkey=MU82SC01NkZILVoySTgtVFA4Qw--&rt=" target="_blank" rel="noopener">クーポンを獲得する</a></div>
+      </div>
+    </div>
+    <p class="cp-note">※クーポンは、すべて対象のカタログギフトに使えます。ご利用期間は各クーポンページでご確認ください。</p>
+
+    <div class="cat-wrap">
+      <h3>コードシー プレミアムカタログギフト</h3>
+      <p>中身を見て選べる、コードシーのオリジナルカタログです。</p>
+      <div class="cat-grid" id="catGrid"></div>
+
+      <p class="mix-cap">まとめ贈りでクーポンが使えます</p>
+      <div class="mix" id="mixList"></div>
+    </div>
+
+    <div class="cat-wrap">
+      <h3>カタログギフトBOX</h3>
+      <p>お菓子とカタログをひと箱に。手渡しでも、きちんと見える贈りものです。</p>
+      <div class="box-grid" id="boxGrid"></div>
+      <div class="btn-row"><a class="btn" href="https://search.rakuten.co.jp/search/mall/%E3%82%AB%E3%82%BF%E3%83%AD%E3%82%B0%E3%82%AE%E3%83%95%E3%83%88BOX/?sf=1&sid=277407" target="_blank" rel="noopener">カタログギフトBOXを見る</a></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===== お歳暮(写真で見せる) ===== -->
+<section class="sec photo-sec" id="oseibo">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">一年のありがとうに</span>
+      <h2>お歳暮は、写真で選ぶ</h2>
+      <p>ひと目でおいしさが伝わる、名店の焼き菓子とスイーツ。届いた箱を開けたときの顔が浮かぶものを集めました。</p>
+    </div>
+  </div>
+  <div class="mosaic" id="oseiboMosaic"></div>
+  <div class="btn-row"><a class="btn" href="https://www.rakuten.co.jp/patie/contents/event/oseibo/" target="_blank" rel="noopener">お歳暮特集を見る</a></div>
+</section>
+
+<!-- ===== クリスマス(写真で見せる) ===== -->
+<hr class="ribbon">
+<section class="sec photo-sec season-xmas" id="xmas">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">今年は、おうちでゆっくり</span>
+      <h2>クリスマスケーキ</h2>
+      <p>名店・人気ホテル監修のホールケーキを、冷凍便でお届けします。ご予約はお早めに。</p>
+    </div>
+  </div>
+  <div class="mosaic" id="xmasMosaic"></div>
+  <div class="btn-row"><a class="btn" href="https://www.rakuten.co.jp/patie/contents/event/christmas/" target="_blank" rel="noopener">クリスマス特集を見る</a></div>
+</section>
+
+
+<!-- ===== おせち ===== -->
+<hr class="ribbon">
+<section class="sec" id="osechi">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">2027年のお正月に</span>
+      <h2>おせちの予約はお早めに</h2>
+      <p>家族の人数に合わせて選べる、料亭・人気ブランドのおせち。年末のバタバタの前に、ひとつ準備を済ませておきましょう。</p>
+    </div>
+    <div class="osechi-grid" id="osechiGrid"></div>
+    <div class="btn-row"><a class="btn" href="https://www.rakuten.co.jp/patie/contents/event/osechi/" target="_blank" rel="noopener">おせち特集を見る</a></div>
+  </div>
+</section>
+
+<!-- ===== 特集 ===== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">もっと見つける</span>
+      <h2>コードシーの特集</h2>
+    </div>
+    <ul class="feat-grid">
+      <li><a href="https://www.rakuten.co.jp/patie/contents/event/oseibo/" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/event/oseibo/2026/wg_1440.jpg" alt="お歳暮特集" loading="lazy"></a></li>
+      <li><a href="https://www.rakuten.co.jp/patie/contents/event/christmas/" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/event/christmas/xmas26_1440.jpg" alt="クリスマス特集" loading="lazy"></a></li>
+      <li><a href="https://www.rakuten.co.jp/patie/contents/event/osechi/" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/event/osechi/osechi27_1440.jpg" alt="おせち特集" loading="lazy"></a></li>
+      <li><a href="https://www.rakuten.ne.jp/gold/patie/c/catalog-gift-guide/" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/c/catalog-gift-guide/catalogguide_1440.jpg" alt="カタログギフトガイド" loading="lazy"></a></li>
+      <li><a href="https://www.rakuten.ne.jp/gold/patie/event/magazine/" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/event/magazine/bnr/2612_1440.jpg" alt="月刊コード誌" loading="lazy"></a></li>
+      <li><a href="https://www.rakuten.co.jp/patie/contents/event/winter-temiyage/" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/event/temiyage/win-temiyage_1440.jpg" alt="冬の手土産特集" loading="lazy"></a></li>
+      <li><a href="https://www.rakuten.co.jp/patie/contents/event/soupgift/" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/event/soupgift/soupgift_1440.jpg" alt="スープギフト" loading="lazy"></a></li>
+      <li><a href="https://search.rakuten.co.jp/search/mall/%E3%82%AB%E3%82%BF%E3%83%AD%E3%82%B0%E3%82%AE%E3%83%95%E3%83%88BOX/?sf=1&sid=277407" target="_blank" rel="noopener"><img src="https://image.rakuten.co.jp/patie/cabinet/sitedesign/bnr/catalogbox_1440.jpg" alt="カタログギフトBOX" loading="lazy"></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<hr class="ribbon">
+<footer class="end">
+  <span class="eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span>
+  <h2>まだまだ、出会える。</h2>
+  <p>ほかの贈りものは、ショップトップからどうぞ。</p>
+  <a class="btn" href="https://www.rakuten.co.jp/patie/" target="_blank" rel="noopener">ショップトップへ</a>
+  <div><a class="logo" href="https://www.rakuten.co.jp/patie/" target="_blank" rel="noopener"><img src="images/logo_01.svg" alt="コードシー by ソムリエアットギフト" width="180" height="34"></a></div>
+  <small>© コードシーギフトセレクション</small>
+  <div class="notes">
+    <p>※価格は2026年12月1日時点の税込価格です。在庫状況により販売を終了する場合があります。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var IMG = "https://image.rakuten.co.jp/patie/cabinet/";
+  var ITEM = "https://item.rakuten.co.jp/patie/";
+  var SS_START = new Date("2026-12-04T20:00:00+09:00");
+  var SS_END   = new Date("2026-12-11T01:59:59+09:00");
+
+  function yen(n){ return n.toLocaleString("ja-JP"); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+  /* カタログギフト(コース名, 価格, 商品番号, 画像) */
+  var CATALOG = [
+    {c:"5,900円コース",  p:4660,  id:"catalog-selection_eo",  i:"1201/gift/catalog5800.jpg"},
+    {c:"10,900円コース", p:8140,  id:"catalog-selection_aoo", i:"1201/gift/catalog10800.jpg"},
+    {c:"15,900円コース", p:11960, id:"catalog-selection_aeo", i:"1201/gift/catalog15800.jpg"},
+    {c:"2万円コース",    p:15360, id:"catalog-selection_boo", i:"1201/gift/catalog20800.jpg"},
+    {c:"25,900円コース", p:19060, id:"catalog-selection_beo", i:"1201/gift/catalog25800.jpg"},
+    {c:"50,900円コース", p:35960, id:"catalog-selection_voo", i:"1201/gift/catalog50800.jpg", hit:"1冊でクーポン対象"}
+  ];
+  /* まとめ贈りの例(コース index, 冊数) */
+  var MIX = [
+    {t:"15,900円コース×3冊", f:"両家へのお返しをまとめて", g:[[2,3]]},
+    {t:"25,900円＋10,900円×2冊", f:"お祝いの額に合わせて贈り分け", g:[[4,1],[1,2]]},
+    {t:"5,900円コース×11冊", f:"職場や親戚への内祝いをまとめて", g:[[0,11]]}
+  ];
+  var BOX = [
+    {n:"バウムクーヘン",       p:5500,  id:"code-sset-003",      i:"1201/gift/sset_s1a_3800.jpg"},
+    {n:"焼き菓子",             p:5000,  id:"cat-sweets-set-001", i:"1201/gift/catsweets-001_s1.jpg"},
+    {n:"木箱入り焼菓子 二段",   p:15000, id:"code-sw2set-009",    i:"1201/gift/sw2set_s1a_15800.jpg"},
+    {n:"木箱入り焼菓子 三段",   p:18000, id:"code-sw3set-009",    i:"1201/gift/sw3set_s1a_15800.jpg"}
+  ];
+
+  /* お歳暮：写真で見せる(参考：スイーツ特集のブランド写真) */
+  var OSEIBO = [
+    {b:"中島大祥堂", d:"丹波焼菓子詰合せ", p:"1,620〜3,240", i:"c/sweets/2026/food-047_2.jpg", u:ITEM+"food-047/", w:1},
+    {b:"リーガロイヤルホテル", d:"焼き菓子詰合せ", p:"1,080〜5,400", i:"c/sweets/2026/ad-sweets-5327.jpg", u:"https://search.rakuten.co.jp/search/mall/%E3%83%AA%E3%83%BC%E3%82%AC%E3%83%AD%E3%82%A4%E3%83%A4%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB/?s=2&sid=277407"},
+    {b:"メリーチョコレート", d:"カカオサブレアソート", p:"1,080〜3,240", i:"c/sweets/2026/marutaka-424.jpg", u:ITEM+"marutaka-424/"},
+    {b:"銀座千疋屋", d:"銀座3種のガトー詰合せ", p:"3,240", i:"c/sweets/2026/food-01437.jpg", u:ITEM+"food-01437/"},
+    {b:"ピエール・エルメ・パリ", d:"マカロン", p:"2,754〜7,290", i:"c/sweets/2026/ad-sweets-5399.jpg", u:"https://search.rakuten.co.jp/search/mall/%E3%83%94%E3%82%A8%E3%83%BC%E3%83%AB%E3%83%BB%E3%82%A8%E3%83%AB%E3%83%A1/?s=2&sid=277407"},
+    {b:"シュガーバターサンドの木", d:"ベイクドチーズケーキ風", p:"1,350〜3,240", i:"c/sweets/2026/food-01319.jpg", u:ITEM+"food-01319/", w:1, r:1},
+    {b:"アンリ・シャルパンティエ", d:"フィナンシェ・マドレーヌ詰合せ", p:"1,350〜2,700", i:"c/sweets/2026/suzette-001.jpg", u:ITEM+"suzette-001/"},
+    {b:"DEAN & DELUCA", d:"アメリカンクッキー缶", p:"3,564", i:"c/sweets/2026/food-01275.jpg", u:ITEM+"food-01275/"},
+    {b:"GODIVA", d:"パティスリー アソートメント", p:"2,160〜5,400", i:"c/sweets/2026/godiva-027.jpg", u:"https://search.rakuten.co.jp/search/mall/GODIVA+%E3%83%91%E3%83%86%E3%82%A3%E3%82%B9%E3%83%AA%E3%83%BC+%E3%82%A2%E3%82%BD%E3%83%BC%E3%83%88%E3%83%A1%E3%83%B3%E3%83%88/?s=2&sid=277407"},
+    {b:"帝国ホテル", d:"クッキー詰合せ", p:"3,240", i:"c/sweets/2026/marutaka_053.jpg", u:ITEM+"marutaka_053/"}
+  ];
+
+  /* クリスマスケーキ */
+  var XMAS = [
+    {b:"ホテルオークラ", d:"キャラメルダブルナッツショコラ 5号", p:"5,400", i:"food/sweets6/food-952_s1a.jpg", u:ITEM+"food-952/", w:1},
+    {b:"辻利兵衛本店", d:"宇治抹茶もんぶらんけーき 5号", p:"5,400", i:"food/sweets6/food-951_s1.jpg", u:ITEM+"food-951/"},
+    {b:"patisserie KIHACHI監修", d:"トライフルショートケーキ 5号", p:"5,292", i:"food/sweets5/food-946_s1.jpg", u:ITEM+"food-946/"},
+    {b:"銀座千疋屋", d:"銀座ショコラブラウニー", p:"6,480", i:"food/sweets6/food-01266_s1.jpg", u:ITEM+"food-01266/"},
+    {b:"Afternoon Tea", d:"フルーツタルト 4号", p:"4,968", i:"food/sweets5/food-01162_s1.jpg", u:ITEM+"food-01162/"},
+    {b:"マリオンクレープ", d:"ミルクレープ 5号", p:"4,644", i:"food/sweets5/food-944_s1.jpg", u:ITEM+"food-944/"},
+    {b:"銀座ブールミッシュ監修", d:"フレーズノエル 5号", p:"5,400", i:"food/sweets6/food-01265_s1.jpg", u:ITEM+"food-01265/"},
+    {b:"ポムポムプリン", d:"聖夜のカスタードクリームケーキ 4号", p:"5,400", i:"food/sweets6/food-949_s1.jpg", u:ITEM+"food-949/"},
+    {b:"賛否両論 笠原将弘", d:"ヘーゼルナッツモンブラン 5号", p:"5,400", i:"food/sweets6/food-950_s1.jpg", u:ITEM+"food-950/"}
+  ];
+
+  /* おせち */
+  var OSECHI = [
+    {n:"博多久松「博多」", ppl:"三段重・約4〜5人前", p:17700, id:"osechi_001", i:"food/osechi/2026/osechi_001_s1.jpg"},
+    {n:"板前魂の七福神", ppl:"二段重・約4〜5人前", p:19980, id:"osechi-119", i:"food/osechi/2026/osechi-119_s1.jpg"},
+    {n:"板前魂の極", ppl:"三段重・約5人前", p:16480, id:"osechi-137", i:"food/osechi/2026/osechi-137_s1.jpg"},
+    {n:"板前魂の飛翔", ppl:"三段重・約5人前", p:14980, id:"osechi-116", i:"food/osechi/2026/osechi-116_s1.jpg"},
+    {n:"博多久松「舞鶴」", ppl:"三段重・約2〜3人前", p:12880, id:"osechi-034", i:"food/osechi/2026/osechi-034_s1.jpg"},
+    {n:"博多久松「初赤重」", ppl:"三段重・約2〜3人前", p:15450, id:"osechi-049", i:"food/osechi/2026/osechi-049_s1.jpg"},
+    {n:"板前魂の花籠", ppl:"三段重・約3人前", p:9780, id:"osechi-115", i:"food/osechi/2026/osechi-115_s1.jpg"},
+    {n:"賛否両論 和食おせち", ppl:"セット・約4〜6人前", p:14688, id:"osechi-054", i:"food/osechi/osechi-054_s1.jpg"}
+  ];
+
+  /* 半額(楽天スーパーSALE 半額 / レビュー件数順の1ページ目から) */
+  var HALF = [
+    {n:"お椀 2個セット", p:1100, id:"rdy-04918"},
+    {n:"かりんとう詰合せ", p:1350, id:"mrk-00072"},
+    {n:"ワッフルと焼菓子", p:1080, id:"mrk-00042"},
+    {n:"ナッツの焼菓子詰合せ", p:810, id:"rdy-04428"},
+    {n:"稲庭饂飩 10束", p:1350, id:"rdy-02751"},
+    {n:"飯椀・汁椀ペア", p:1925, id:"rdy-05208"},
+    {n:"あまおう苺バウム", p:1350, id:"rdy-04040"},
+    {n:"ル・セルクル タオル", p:2750, id:"rdy-04128"},
+    {n:"宇治森徳 銘茶詰合せ", p:5400, id:"mrk-00834"},
+    {n:"美味之誉 詰合せ", p:4320, id:"rdy-05028"},
+    {n:"澤井珈琲とクッキー", p:810, id:"rdy-04950"},
+    {n:"アリエール洗剤セット", p:2200, id:"mrk-00847"},
+    {n:"六重織ガーゼケット", p:5500, id:"rdy-04892"},
+    {n:"お味噌汁・スープ", p:2160, id:"rdy-02562"},
+    {n:"キャラメルスイーツ", p:1080, id:"rdy-05512"},
+    {n:"今治タオル3枚", p:1925, id:"rdy-04171"}
+  ];
+  /* 半額の画像は検索結果のメイン画像 */
+  var HALF_IMG = {"rdy-04918": "https://image.rakuten.co.jp/patie/cabinet/rdy24/products/01247568024m02.jpg", "danke-ice003": "https://image.rakuten.co.jp/patie/cabinet/1201/gift2/hitteic6_s1b.jpg", "mrk-00072": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w618_04.jpg", "mrk-00042": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w609_02.jpg", "rdy-04428": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237592020m01.jpg", "rdy-02751": "https://image.rakuten.co.jp/patie/cabinet/rdy19/products/01197686062m01.jpg", "rdy-02750": "https://image.rakuten.co.jp/patie/cabinet/rdy19/products/01197686054m01.jpg", "goods-013": "https://image.rakuten.co.jp/patie/cabinet/1201/gift2/lilo_l_s1b.jpg", "rdy-05208": "https://image.rakuten.co.jp/patie/cabinet/rdy25/products/01257564048m01.jpg", "rdy-04040": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237509033m01.jpg", "rdy-04128": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237526078m01.jpg", "rdy-04430": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237592046m01.jpg", "rdy-04429": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237592038m01.jpg", "rdy-04592": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237643015m01.jpg", "rdy-05663": "https://image.rakuten.co.jp/patie/cabinet/rdy26/products/01267622040m01.jpg", "mrk-00834": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w863-05.jpg", "rdy-05028": "https://image.rakuten.co.jp/patie/cabinet/rdy24/products/01247614077m01.jpg", "mrk-00701": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w804-02.jpg", "mrk-00847": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w874-04.jpg", "mrk-00063": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w616_05.jpg", "rdy-04892": "https://image.rakuten.co.jp/patie/cabinet/rdy24/products/01247560058m01.jpg", "rdy-04950": "https://image.rakuten.co.jp/patie/cabinet/rdy24/products/01247587010m01.jpg", "rdy-05486": "https://image.rakuten.co.jp/patie/cabinet/rdy26/products/01267568020m01.jpg", "rdy-02562": "https://image.rakuten.co.jp/patie/cabinet/rdy19/products/01197661051m01.jpg", "rdy-04464": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237605059m01.jpg", "mrk-00702": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w804-03.jpg", "mrk-00468": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w717_02.jpg", "rdy-05512": "https://image.rakuten.co.jp/patie/cabinet/rdy26/products/01267577062m01.jpg", "rdy-04171": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237536049m01.jpg", "rdy-05000": "https://image.rakuten.co.jp/patie/cabinet/rdy24/products/01247608034m01.jpg", "rdy-04152": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237531039m01.jpg", "rdy-04922": "https://image.rakuten.co.jp/patie/cabinet/rdy24/products/01247575012m01.jpg", "rdy-04585": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237641039m01.jpg", "mrk-00073": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w618_05.jpg", "rdy-04989": "https://image.rakuten.co.jp/patie/cabinet/rdy24/products/01247606015m01.jpg", "rdy-05217": "https://image.rakuten.co.jp/patie/cabinet/rdy25/products/01257566040m01.jpg", "rdy-05027": "https://image.rakuten.co.jp/patie/cabinet/rdy24/products/01247614069m01.jpg", "rdy-05522": "https://image.rakuten.co.jp/patie/cabinet/rdy26/products/01267579014m02.jpg", "mrk-00043": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w609_03.jpg", "rdy-04162": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237533015m01.jpg", "mrk-00070": "https://image.rakuten.co.jp/patie/cabinet/mrk/products/w618_02.jpg", "rdy-03107": "https://image.rakuten.co.jp/patie/cabinet/rdy19/products/01207641014m01.jpg", "rdy-04041": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237509041m01.jpg", "rdy-04422": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237591023m01.jpg", "rdy-04039": "https://image.rakuten.co.jp/patie/cabinet/rdy23/products/01237509025m01.jpg"};
+
+  function tile(t){
+    return '<a class="tile'+(t.w?' wide':'')+(t.r?' r':'')+'" href="'+t.u+'" target="_blank" rel="noopener">'
+      +'<img src="'+IMG+t.i+'" alt="'+esc(t.b+' '+t.d)+'" loading="lazy">'
+      +'<span class="cap"><span class="br">'+esc(t.b)+'</span><span class="ds">'+esc(t.d)+'</span>'
+      +'<span class="pr">'+t.p+'<small>円</small></span></span></a>';
+  }
+  function set(id,html){ var el=document.getElementById(id); if(el) el.innerHTML=html; }
+
+  set("oseiboMosaic", OSEIBO.map(tile).join(""));
+  set("xmasMosaic", XMAS.map(tile).join(""));
+
+  set("catGrid", CATALOG.map(function(c){
+    return '<a class="cat" href="'+ITEM+c.id+'/" target="_blank" rel="noopener"><img src="'+IMG+c.i+'" alt="コードシー プレミアムカタログギフト '+c.c+'" loading="lazy">'
+      +'<span class="cs">'+c.c+'</span><span class="pr">'+yen(c.p)+'<small>円</small></span>'
+      +(c.hit?'<span class="hit">'+c.hit+'</span>':'')+'</a>';
+  }).join(""));
+
+  set("mixList", MIX.map(function(m){
+    var total = m.g.reduce(function(s,g){ return s + CATALOG[g[0]].p*g[1]; },0);
+    var off = total>=50000 ? "2,000" : (total>=35000 ? "1,000" : "");
+    return '<div class="mix-row"><b>'+m.t+'</b><span class="f">'+m.f+'</span><span class="sum">合計 <span class="en">'+yen(total)+'</span>円</span>'
+      +(off?'<div class="ok"><span class="off"><b>'+off+'</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></div>':'')+'</div>';
+  }).join(""));
+
+  set("boxGrid", BOX.map(function(b){
+    return '<a class="box" href="'+ITEM+b.id+'/" target="_blank" rel="noopener"><img src="'+IMG+b.i+'" alt="'+esc(b.n)+'" loading="lazy">'
+      +'<span class="nm">'+esc(b.n)+'</span><span class="pr">'+yen(b.p)+'<small>円</small></span></a>';
+  }).join(""));
+
+  set("osechiGrid", OSECHI.map(function(o){
+    return '<a class="oc" href="'+ITEM+o.id+'/" target="_blank" rel="noopener"><img src="'+IMG+o.i+'" alt="'+esc(o.n)+'" loading="lazy">'
+      +'<span class="ppl">'+o.ppl+'</span><span class="nm">'+esc(o.n)+'</span><span class="pr">'+yen(o.p)+'<small>円</small></span></a>';
+  }).join(""));
+
+  set("halfGrid", HALF.map(function(h){
+    var src = h.i ? IMG+h.i : (HALF_IMG[h.id]||"");
+    return '<a class="hc" href="'+ITEM+h.id+'/" target="_blank" rel="noopener"><img src="'+src+'" alt="'+esc(h.n)+'" loading="lazy">'
+      +'<span class="nm">'+esc(h.n)+'</span><span class="pr">'+yen(h.p)+'<small>円</small></span></a>';
+  }).join(""));
+
+  /* 開催状況 */
+  var st=document.getElementById("ssState"), now=new Date();
+  if(st){
+    if(now>=SS_START && now<=SS_END) st.textContent="ただいま開催中";
+    else if(now>SS_END) st.textContent="たくさんのご来店ありがとうございました";
+  }
+
+  /* 目玉がポインターを追う */
+  var pupils=document.querySelectorAll(".eye i");
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    window.addEventListener("pointermove",function(e){
+      pupils.forEach(function(p){
+        var r=p.parentNode.getBoundingClientRect();
+        var dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
+        var a=Math.atan2(dy,dx), d=Math.min(1,Math.hypot(dx,dy)/300);
+        p.style.transform="translate("+(Math.cos(a)*r.width*.22*d)+"px,"+(Math.sin(a)*r.height*.22*d)+"px)";
+      });
+    },{passive:true});
+  }
+})();
+</script>
+</body>
+</html>
